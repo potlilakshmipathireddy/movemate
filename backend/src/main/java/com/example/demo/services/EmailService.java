@@ -81,7 +81,7 @@ public class EmailService {
     public void sendVerificationEmail(String toEmail, String token) {
 
         String verificationLink ="https://movemate-17bnee2q4-potlilakshmipathireddy.vercel.app/verify?token=" + token;
-q
+
         String body =
                 "Hello,\n\n"
                 + "Welcome to Sahara.\n\n"
