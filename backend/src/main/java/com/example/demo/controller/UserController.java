@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
 import java.util.Optional;
-
+import java.net.URI;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -87,13 +87,15 @@ public class UserController {
         return "Registration Successful. Please verify your email.";
     }
     
-    @GetMapping("/verify")
-    public ResponseEntity<String> verifyEmail(@RequestParam("token") String token) {
+   @GetMapping("/verify")
+public ResponseEntity<Void> verifyEmail(@RequestParam("token") String token) {
 
-        emailVerificationService.verifyToken(token);
+    emailVerificationService.verifyToken(token);
 
-        return ResponseEntity.ok("Email Verified Successfully");
-    }
+    return ResponseEntity.status(HttpStatus.FOUND)
+            .location(URI.create("https://movemate-beige.vercel.app/login?verified=true"))
+            .build();
+}
 
     @PostMapping("/generateToken")
     public JwtResponse authenticateAndGetToken(@RequestBody AuthRequest authRequest) {

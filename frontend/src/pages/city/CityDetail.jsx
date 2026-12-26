@@ -25,7 +25,7 @@ export default function CityDetail() {
     Promise.all([
       cityService.getOverview(city).catch(() => null),
       cityService.getAttractions(city).catch(() => ({ data: [] })),
-      fetch(`http://localhost:8080/api/city-explorer/ai/${city}`)
+      fetch(`${import.meta.env.VITE_API_URL}/api/city-explorer/ai/${city}`)
         .then(res => res.text())
         .then(text => (text ? JSON.parse(text) : null))
         .catch(() => null)
@@ -70,7 +70,7 @@ export default function CityDetail() {
       setAiLoading(true)
       
       try {
-        const url = `http://localhost:8080/api/city-explorer/ai/${city}?query=${encodeURIComponent(searchQuery)}`
+      const url = `${import.meta.env.VITE_API_URL}/api/city-explorer/ai/${city}?query=${encodeURIComponent(searchQuery)}`
         const response = await fetch(url)
         const text = await response.text()
         const parsed = text ? JSON.parse(text) : null
