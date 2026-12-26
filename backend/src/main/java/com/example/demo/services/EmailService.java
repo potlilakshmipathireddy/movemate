@@ -80,7 +80,7 @@ public class EmailService {
     // Email Verification Mail
     public void sendVerificationEmail(String toEmail, String token) {
 
-        String verificationLink ="https://movemate-17bnee2q4-potlilakshmipathireddy.vercel.app/verify?token=" + token;
+        String verificationLink = "https://movemate-z38i.onrender.com/auth/verify?token=" + token;
 
         String body =
                 "Hello,\n\n"
